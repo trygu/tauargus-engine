@@ -11,6 +11,9 @@ tauargus_error_string(self, code)
 
 \item{code}{Error code (numeric)}
 }
+\value{
+A character scalar describing the supplied native error code.
+}
 \description{
 Human-readable text for a native error code
 }

@@ -39,7 +39,8 @@ hitas_a_hitas(
 \item{do_count_bounds}{Enable count bounds (logical)}
 }
 \value{
-Numeric status code (0 = success).
+0 on success; any non-zero HiTaS error code signals an R
+  error (translate with [hitas_error_string()]).
 }
 \description{
 Modular (hierarchical iterative) cell suppression

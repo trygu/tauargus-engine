@@ -14,7 +14,7 @@ tauargus_get_table_cell_protection_levels(self, tab, cell)
 \item{cell}{Cell index}
 }
 \value{
-Numeric(2): lower, upper
+List: ok (logical), lower, upper
 }
 \description{
 Protection levels (lower, upper) of one cell

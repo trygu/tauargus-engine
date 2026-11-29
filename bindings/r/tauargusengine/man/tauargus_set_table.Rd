@@ -51,6 +51,10 @@ otherwise a numeric variable, typically the response variable)}
 
 \item{missing_as_safe}{logical}
 }
+\value{
+A logical scalar indicating whether storing the output-table definition
+  succeeded (`TRUE`) or failed (`FALSE`).
+}
 \description{
 Declare one output table
 }

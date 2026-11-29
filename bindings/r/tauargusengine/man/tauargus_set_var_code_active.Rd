@@ -15,6 +15,10 @@ tauargus_set_var_code_active(self, var, code, active)
 
 \item{active}{logical}
 }
+\value{
+A logical scalar indicating whether updating the active flag for the variable code
+  succeeded (`TRUE`) or failed (`FALSE`).
+}
 \description{
 Activate / deactivate one code of a variable (recode preparation)
 }

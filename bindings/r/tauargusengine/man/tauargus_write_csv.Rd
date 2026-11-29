@@ -27,6 +27,10 @@ tauargus_write_csv(
 \item{resp_type}{Value type: 0 = raw, 1 = rounded/suppressed, 2 = CTA,
 3 = CKM}
 }
+\value{
+A logical scalar indicating whether writing the CSV output file
+  succeeded (`TRUE`) or failed (`FALSE`).
+}
 \description{
 Write a table in CSV format
 }

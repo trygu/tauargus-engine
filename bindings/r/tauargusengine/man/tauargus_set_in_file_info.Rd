@@ -13,6 +13,10 @@ tauargus_set_in_file_info(self, is_fixed_format, sep)
 
 \item{sep}{Field separator ("" when fixed format)}
 }
+\value{
+`NULL`, returned after storing the input layout and separator
+  in `self`. The function is called for this side effect.
+}
 \description{
 Describe the microdata input file format
 }

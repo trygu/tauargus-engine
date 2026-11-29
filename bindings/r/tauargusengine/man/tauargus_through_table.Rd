@@ -9,6 +9,10 @@ tauargus_through_table(self)
 \arguments{
 \item{self}{TauArgus object}
 }
+\value{
+`NULL`, returned after finishing the table-input declarations
+  in `self`. The function is called for this side effect.
+}
 \description{
 End the declaration phase for table input (tabular data flow)
 }

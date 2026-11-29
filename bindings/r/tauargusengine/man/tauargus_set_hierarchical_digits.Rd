@@ -13,6 +13,10 @@ tauargus_set_hierarchical_digits(self, var, digits)
 
 \item{digits}{Numeric vector of digits per level}
 }
+\value{
+A logical scalar indicating whether storing the hierarchy levels for the variable
+  succeeded (`TRUE`) or failed (`FALSE`).
+}
 \description{
 Declare the number of digits per hierarchy level
 }

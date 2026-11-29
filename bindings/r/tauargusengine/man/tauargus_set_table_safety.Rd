@@ -77,6 +77,10 @@ tauargus_set_table_safety(
 
 \item{freq_perc}{Numeric vector}
 }
+\value{
+A logical scalar indicating whether storing the table safety rules
+  succeeded (`TRUE`) or failed (`FALSE`).
+}
 \description{
 Declare the safety parameters of one table
 }

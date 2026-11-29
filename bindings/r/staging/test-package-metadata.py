@@ -10,6 +10,20 @@ spec.loader.exec_module(metadata)
 
 
 class PackageMetadataTests(unittest.TestCase):
+    def test_bundled_third_party_authors_and_copyright_holders_are_credited(self):
+        with tempfile.TemporaryDirectory() as work:
+            root = Path(work)
+            self.fixture(root)
+            metadata.update(root, "0.8.5")
+            authors = metadata.fields((root / "DESCRIPTION").read_text())["Authors@R"]
+            for name in ("Davis", "Amestoy", "Duff", "Reid", "Karypis",
+                         "George", "Liu", "Burkardt", "Peters", "David",
+                         "Feldmeier", "Schreiner", "Nash", "Chemeris", "Schmidt",
+                         "University of Minnesota", "University of Cincinnati",
+                         "Ontario Institute for Cancer Research", "Two Blue Cubes",
+                         "Catch2 Authors", "Free Software Foundation"):
+                self.assertIn(name, authors)
+
     def fixture(self, root, package="rtauargus.native"):
         (root / "DESCRIPTION").write_text(
             'Package: ' + package + '\nVersion: 1.3.7\nStagedInstall: no\n'
@@ -58,7 +72,7 @@ class PackageMetadataTests(unittest.TestCase):
             authors = metadata.fields(path.read_text(encoding="utf-8"))["Authors@R"]
             self.assertRegex(authors, r'^c\(\s*person\(')
             self.assertIn('person("Second", "Author", role="ctb")', authors)
-            self.assertEqual(authors.count("person("), 6)
+            self.assertEqual(authors.count("person("), 2 + len(metadata.CONTRIBUTORS))
 
     def test_invalid_lock_or_native_version_leaves_description_unchanged(self):
         with tempfile.TemporaryDirectory() as work:

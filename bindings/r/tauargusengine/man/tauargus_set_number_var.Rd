@@ -11,6 +11,10 @@ tauargus_set_number_var(self, n)
 
 \item{n}{Number of variables}
 }
+\value{
+A logical scalar indicating whether allocating the requested input variables
+  succeeded (`TRUE`) or failed (`FALSE`).
+}
 \description{
 Declare the number of input variables
 }

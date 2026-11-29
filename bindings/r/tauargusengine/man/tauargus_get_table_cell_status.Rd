@@ -13,6 +13,13 @@ tauargus_get_table_cell_status(self, tab, cell)
 
 \item{cell}{Cell index}
 }
+\value{
+A named list with `ok` (logical scalar) and `status` (integer
+  scalar). Only use `status` when `ok` is `TRUE`. Status codes identify
+  safe cells (1, 2), primary unsafe cells (3 through 9), manually
+  protected cells (10), secondary unsafe cells (11, 12), nonstructural
+  empty cells (13) and structural empty cells (14).
+}
 \description{
 Status of one cell of a computed table
 }

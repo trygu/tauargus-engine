@@ -15,18 +15,22 @@ new_tauargus <- function() .Call(rta_tauargus_new)
 
 #' Engine version string
 #' @param self TauArgus object (see [new_tauargus()])
+#' @return A character scalar containing the native Tau-Argus version.
 #' @export
 tauargus_version <- function(self) .Call(rta_tau_version, self)
 
 #' Human-readable text for a native error code
 #' @param self TauArgus object
 #' @param code Error code (numeric)
+#' @return A character scalar describing the supplied native error code.
 #' @export
 tauargus_error_string <- function(self, code)
   .Call(rta_tau_error_string, self, code)
 
 #' Reset the engine to a clean state
 #' @param self TauArgus object
+#' @return `NULL`, returned after clearing the input variables, tables and other working state
+#'   in `self`. The function is called for this side effect.
 #' @export
 tauargus_clean_all <- function(self) .Call(rta_tau_clean_all, self)
 
@@ -34,6 +38,8 @@ tauargus_clean_all <- function(self) .Call(rta_tau_clean_all, self)
 #' @param self TauArgus object
 #' @param is_fixed_format logical; fixed-width layout
 #' @param sep Field separator ("" when fixed format)
+#' @return `NULL`, returned after storing the input layout and separator
+#'   in `self`. The function is called for this side effect.
 #' @export
 tauargus_set_in_file_info <- function(self, is_fixed_format, sep)
   .Call(rta_tau_set_in_file_info, self, is_fixed_format, sep)
@@ -41,6 +47,8 @@ tauargus_set_in_file_info <- function(self, is_fixed_format, sep)
 #' Declare the number of input variables
 #' @param self TauArgus object
 #' @param n Number of variables
+#' @return A logical scalar indicating whether allocating the requested input variables
+#'   succeeded (`TRUE`) or failed (`FALSE`).
 #' @export
 tauargus_set_number_var <- function(self, n)
   .Call(rta_tau_set_number_var, self, n)
@@ -48,6 +56,8 @@ tauargus_set_number_var <- function(self, n)
 #' Declare the number of output tables
 #' @param self TauArgus object
 #' @param n Number of tables
+#' @return A logical scalar indicating whether allocating the requested output tables
+#'   succeeded (`TRUE`) or failed (`FALSE`).
 #' @export
 tauargus_set_number_tab <- function(self, n)
   .Call(rta_tau_set_number_tab, self, n)
@@ -71,6 +81,8 @@ tauargus_set_number_tab <- function(self, n)
 #' @param is_hierarchical logical
 #' @param is_holding logical
 #' @param is_record_key logical
+#' @return A logical scalar indicating whether storing the input-variable definition
+#'   succeeded (`TRUE`) or failed (`FALSE`).
 #' @export
 tauargus_set_variable <- function(self, idx, b_pos, n_pos, n_dec, n_missing,
                                   missing_1, missing_2, total_code,
@@ -98,6 +110,8 @@ tauargus_set_hierarchical_codelist <- function(self, var, file, lead)
 #' @param self TauArgus object
 #' @param var Variable index
 #' @param digits Numeric vector of digits per level
+#' @return A logical scalar indicating whether storing the hierarchy levels for the variable
+#'   succeeded (`TRUE`) or failed (`FALSE`).
 #' @export
 tauargus_set_hierarchical_digits <- function(self, var, digits)
   .Call(rta_tau_set_hierarchical_digits, self, var, digits)
@@ -126,6 +140,8 @@ tauargus_explore_file <- function(self, file)
 #' @param max_scaled_cost Max scaled cost
 #' @param peep_var Peeper variable index (-1 = none)
 #' @param missing_as_safe logical
+#' @return A logical scalar indicating whether storing the output-table definition
+#'   succeeded (`TRUE`) or failed (`FALSE`).
 #' @export
 tauargus_set_table <- function(self, index, explanatory, is_freq, resp,
                                shadow, cost = -1, cellkey = -1, ckm_type = "",
@@ -160,6 +176,8 @@ tauargus_set_table <- function(self, index, explanatory, is_freq, resp,
 #' @param zero_range Numeric
 #' @param manual_perc Numeric
 #' @param freq_perc Numeric vector
+#' @return A logical scalar indicating whether storing the table safety rules
+#'   succeeded (`TRUE`) or failed (`FALSE`).
 #' @export
 tauargus_set_table_safety <- function(self, index, dom, dom_n, dom_k, pq,
                                       pq_p, pq_q, pq_n, min_freq, peep_perc,
@@ -213,6 +231,8 @@ tauargus_set_table_safety_info <- function(self, index, has_maxscore, dom,
 
 #' End the declaration phase for table input (tabular data flow)
 #' @param self TauArgus object
+#' @return `NULL`, returned after finishing the table-input declarations
+#'   in `self`. The function is called for this side effect.
 #' @export
 tauargus_through_table <- function(self)
   .Call(rta_tau_through_table, self)
@@ -236,7 +256,9 @@ tauargus_get_total_table_size <- function(self, tab)
 #' @param self TauArgus object
 #' @param tab Table index
 #' @param cell Cell index
-#' @return List: ok (logical), value
+#' @return A named list with `ok` (logical scalar) and `value` (numeric
+#'   scalar, the cell response). Only use `value` when `ok` is `TRUE`;
+#'   `FALSE` means that the engine could not retrieve the requested cell.
 #' @export
 tauargus_get_table_cell_value <- function(self, tab, cell)
   .Call(rta_tau_get_table_cell_value, self, tab, cell)
@@ -245,7 +267,11 @@ tauargus_get_table_cell_value <- function(self, tab, cell)
 #' @param self TauArgus object
 #' @param tab Table index
 #' @param cell Cell index
-#' @return List: ok (logical), status
+#' @return A named list with `ok` (logical scalar) and `status` (integer
+#'   scalar). Only use `status` when `ok` is `TRUE`. Status codes identify
+#'   safe cells (1, 2), primary unsafe cells (3 through 9), manually
+#'   protected cells (10), secondary unsafe cells (11, 12), nonstructural
+#'   empty cells (13) and structural empty cells (14).
 #' @export
 tauargus_get_table_cell_status <- function(self, tab, cell)
   .Call(rta_tau_get_table_cell_status, self, tab, cell)
@@ -364,6 +390,8 @@ tauargus_get_var_code_properties <- function(self, var, code)
 #' @param var Variable index
 #' @param code Code index
 #' @param active logical
+#' @return A logical scalar indicating whether updating the active flag for the variable code
+#'   succeeded (`TRUE`) or failed (`FALSE`).
 #' @export
 tauargus_set_var_code_active <- function(self, var, code, active)
   .Call(rta_tau_set_var_code_active, self, var, code, active)
@@ -371,12 +399,16 @@ tauargus_set_var_code_active <- function(self, var, code, active)
 #' Apply the active/inactive selection of one variable
 #' @param self TauArgus object
 #' @param var Variable index
+#' @return A logical scalar indicating whether recoding based on the active variable codes
+#'   succeeded (`TRUE`) or failed (`FALSE`).
 #' @export
 tauargus_do_active_recode <- function(self, var)
   .Call(rta_tau_do_active_recode, self, var)
 
 #' Apply all prepared recodes
 #' @param self TauArgus object
+#' @return `NULL`, returned after applying the prepared recodes
+#'   in `self`. The function is called for this side effect.
 #' @export
 tauargus_apply_recode <- function(self)
   .Call(rta_tau_apply_recode, self)
@@ -384,6 +416,8 @@ tauargus_apply_recode <- function(self)
 #' Undo the recode of one variable
 #' @param self TauArgus object
 #' @param var Variable index
+#' @return A logical scalar indicating whether undoing the variable recode
+#'   succeeded (`TRUE`) or failed (`FALSE`).
 #' @export
 tauargus_undo_recode <- function(self, var)
   .Call(rta_tau_undo_recode, self, var)
@@ -408,6 +442,8 @@ tauargus_do_recode <- function(self, var, data, n_missing, m1, m2)
 #' @param dim_seq Numeric vector of dimensions to include (empty = identity 0..9)
 #' @param resp_type Value type: 0 = raw, 1 = rounded/suppressed, 2 = CTA,
 #'   3 = CKM
+#' @return A logical scalar indicating whether writing the CSV output file
+#'   succeeded (`TRUE`) or failed (`FALSE`).
 #' @export
 tauargus_write_csv <- function(self, tab, file, embed_quotes = FALSE,
                                dim_seq = numeric(0), resp_type = 0) {
@@ -427,6 +463,8 @@ tauargus_write_csv <- function(self, tab, file, embed_quotes = FALSE,
 #' @param embed_quotes logical
 #' @param resp_type Value type: 0 = raw, 1 = rounded/suppressed, 2 = CTA,
 #'   3 = CKM
+#' @return A logical scalar indicating whether writing the cell-record output file
+#'   succeeded (`TRUE`) or failed (`FALSE`).
 #' @export
 tauargus_write_cell_records <- function(self, tab, file, sbs = 1,
                                         sbs_level = FALSE,
@@ -448,6 +486,8 @@ tauargus_write_cell_records <- function(self, tab, file, sbs = 1,
 #' @param with_bogus logical
 #' @param as_perc logical
 #' @param for_rounding logical
+#' @return A logical scalar indicating whether writing the JJ-format output file
+#'   succeeded (`TRUE`) or failed (`FALSE`).
 #' @export
 tauargus_write_jj_format <- function(self, tab, file, lo = 0, hi = 1000,
                                      with_bogus = FALSE, as_perc = FALSE,
@@ -462,6 +502,8 @@ tauargus_write_jj_format <- function(self, tab, file, lo = 0, hi = 1000,
 #' @param param Parameters file
 #' @param files Files file
 #' @param tau_temp Temp directory
+#' @return A logical scalar indicating whether preparing the HiTaS input files
+#'   succeeded (`TRUE`) or failed (`FALSE`).
 #' @export
 tauargus_prepare_hitas <- function(self, tab, param, files, tau_temp)
   .Call(rta_tau_prepare_hitas, self, tab, param, files, tau_temp)
@@ -491,6 +533,8 @@ tauargus_set_secondary_jjformat <- function(self, tab, file,
 #' @param cell Cell index
 #' @param up Upper bound
 #' @param lo Lower bound
+#' @return A logical scalar indicating whether storing the realized cell bounds
+#'   succeeded (`TRUE`) or failed (`FALSE`).
 #' @export
 tauargus_set_realized_lower_and_upper <- function(self, tab, cell, up, lo)
   .Call(rta_tau_set_realized_lower_and_upper, self, tab, cell, up, lo)
@@ -499,6 +543,8 @@ tauargus_set_realized_lower_and_upper <- function(self, tab, cell, up, lo)
 #' @param self TauArgus object
 #' @param file Rounded response file
 #' @param tab Table index
+#' @return A logical scalar indicating whether importing the rounded cell responses
+#'   succeeded (`TRUE`) or failed (`FALSE`).
 #' @export
 tauargus_set_rounded_response <- function(self, file, tab)
   .Call(rta_tau_set_rounded_response, self, file, tab)
@@ -560,7 +606,11 @@ tauargus_set_cell_key_values_cont <- function(self, tab, ptable_file_cont,
 #' @param status Numeric
 #' @param lpl Numeric
 #' @param upl Numeric
-#' @return List: ok (logical), err, err_var
+#' @return A named list with `ok` (logical scalar), `err` (integer error
+#'   code) and `err_var` (integer variable index). When `ok` is `TRUE`,
+#'   the cell was accepted. Otherwise `err` describes the failure
+#'   (see [tauargus_error_string()]) and `err_var` identifies the
+#'   associated input variable when applicable.
 #' @export
 tauargus_set_in_table <- function(self, idx, codes, shadow, cost, resp, freq,
                                   maxscore, maxscore_hold, status, lpl, upl) {

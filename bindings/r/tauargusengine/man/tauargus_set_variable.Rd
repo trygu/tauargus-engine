@@ -62,6 +62,10 @@ tauargus_set_variable(
 
 \item{is_record_key}{logical}
 }
+\value{
+A logical scalar indicating whether storing the input-variable definition
+  succeeded (`TRUE`) or failed (`FALSE`).
+}
 \description{
 Declare one input variable (from the .rda metadata)
 }

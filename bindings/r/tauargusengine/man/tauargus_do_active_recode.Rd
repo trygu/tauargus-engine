@@ -11,6 +11,10 @@ tauargus_do_active_recode(self, var)
 
 \item{var}{Variable index}
 }
+\value{
+A logical scalar indicating whether recoding based on the active variable codes
+  succeeded (`TRUE`) or failed (`FALSE`).
+}
 \description{
 Apply the active/inactive selection of one variable
 }

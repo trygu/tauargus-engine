@@ -13,6 +13,10 @@ rounder_set_double_constant(self, variable, value)
 
 \item{value}{Value}
 }
+\value{
+`NULL`, returned after updating the rounding constant in `self`.
+  The function is called for this side effect.
+}
 \description{
 Set a double constant for the rounding problem
 }

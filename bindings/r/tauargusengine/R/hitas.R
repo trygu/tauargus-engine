@@ -50,6 +50,7 @@ hitas_a_hitas <- function(self, pars_file, files_file, max_time = 0,
 #' Human-readable text for a HiTaS error code
 #' @param self HiTaSCtrl object
 #' @param code Error code
+#' @return A character scalar describing the supplied HiTaS error code.
 #' @export
 hitas_error_string <- function(self, code)
   .Call(rta_hitas_error_string, self, code)

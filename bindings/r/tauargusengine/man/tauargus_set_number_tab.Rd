@@ -11,6 +11,10 @@ tauargus_set_number_tab(self, n)
 
 \item{n}{Number of tables}
 }
+\value{
+A logical scalar indicating whether allocating the requested output tables
+  succeeded (`TRUE`) or failed (`FALSE`).
+}
 \description{
 Declare the number of output tables
 }

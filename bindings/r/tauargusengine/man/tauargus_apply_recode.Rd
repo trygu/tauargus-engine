@@ -9,6 +9,10 @@ tauargus_apply_recode(self)
 \arguments{
 \item{self}{TauArgus object}
 }
+\value{
+`NULL`, returned after applying the prepared recodes
+  in `self`. The function is called for this side effect.
+}
 \description{
 Apply all prepared recodes
 }

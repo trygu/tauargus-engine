@@ -29,6 +29,33 @@ HiGHS 1.15.1
   copyrights and licenses of bundled third-party code. The staging
   process preserves component license, copying, copyright and notice files.
 
+Third-party source bundled with HiGHS
+  These credits also cover optional code shipped in the source package,
+  irrespective of whether it is enabled in the R library build.
+  AMD and SuiteSparse configuration: Timothy A. Davis, Patrick R.
+  Amestoy and Iain S. Duff; the degree-update code also credits John
+  K. Reid. BSD-3-Clause. See LICENSES/HiGHS/extern/amd/License.txt
+  and tools/highs/extern/amd/amd_2.c in the source distribution.
+  METIS/GKlib: George Karypis; copyright Regents of the University of
+  Minnesota. Apache-2.0. See LICENSES/HiGHS/extern/metis/LICENSE.txt.
+  GKlib integer-type headers: Alexander Chemeris. BSD-3-Clause;
+  see tools/highs/extern/metis/GKlib/gk_ms_inttypes.h and gk_ms_stdint.h.
+  GKlib sorting code adapted from the GNU C Library: Douglas C.
+  Schmidt; copyright Free Software Foundation, Inc. LGPL-2.1-or-later;
+  see tools/highs/extern/metis/GKlib/gk_mksort.h.
+  RCM: Alan George, Joseph Liu and John Burkardt. MIT;
+  see LICENSES/HiGHS/extern/rcm/LICENSE.
+  pdqsort: Orson Peters. zlib; see LICENSES/HiGHS/extern/pdqsort/license.txt.
+  zstr: Matei David and Ontario Institute for Cancer Research. MIT;
+  see LICENSES/HiGHS/extern/zstr/LICENSE.
+  LP-file reader: Michael Feldmeier. MIT;
+  see LICENSES/HiGHS/highs/io/filereaderlp/LICENSE.
+  CLI11: Henry Schreiner; copyright University of Cincinnati.
+  BSD-3-Clause; see tools/highs/extern/cli11/CLI11.hpp.
+  Catch2 and text formatting: Phil Nash, Two Blue Cubes Ltd. and
+  Catch2 Authors. Boost Software License 1.0;
+  see LICENSES/HiGHS/extern/catch/LICENCE_1_0.txt and the original headers.
+
 Changes for native R integration, 2026-11-04
   Trygve Tatsuya Falch's native fork uses HiGHS and supports static linking.
   The R distribution adapts console output to the R API, converts native

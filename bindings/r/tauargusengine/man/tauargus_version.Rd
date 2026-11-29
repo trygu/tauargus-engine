@@ -9,6 +9,9 @@ tauargus_version(self)
 \arguments{
 \item{self}{TauArgus object (see [new_tauargus()])}
 }
+\value{
+A character scalar containing the native Tau-Argus version.
+}
 \description{
 Engine version string
 }

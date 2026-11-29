@@ -13,6 +13,11 @@ tauargus_get_table_cell_value(self, tab, cell)
 
 \item{cell}{Cell index}
 }
+\value{
+A named list with `ok` (logical scalar) and `value` (numeric
+  scalar, the cell response). Only use `value` when `ok` is `TRUE`;
+  `FALSE` means that the engine could not retrieve the requested cell.
+}
 \description{
 Value of one cell of a computed table
 }

@@ -39,6 +39,10 @@ tauargus_write_cell_records(
 \item{resp_type}{Value type: 0 = raw, 1 = rounded/suppressed, 2 = CTA,
 3 = CKM}
 }
+\value{
+A logical scalar indicating whether writing the cell-record output file
+  succeeded (`TRUE`) or failed (`FALSE`).
+}
 \description{
 Write a table as cell records
 }

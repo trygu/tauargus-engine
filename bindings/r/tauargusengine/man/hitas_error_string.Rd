@@ -11,6 +11,9 @@ hitas_error_string(self, code)
 
 \item{code}{Error code}
 }
+\value{
+A character scalar describing the supplied HiTaS error code.
+}
 \description{
 Human-readable text for a HiTaS error code
 }

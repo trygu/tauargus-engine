@@ -9,6 +9,10 @@ tauargus_clean_all(self)
 \arguments{
 \item{self}{TauArgus object}
 }
+\value{
+`NULL`, returned after clearing the input variables, tables and other working state
+  in `self`. The function is called for this side effect.
+}
 \description{
 Reset the engine to a clean state
 }

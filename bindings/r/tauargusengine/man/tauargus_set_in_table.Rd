@@ -44,6 +44,13 @@ tauargus_set_in_table(
 
 \item{upl}{Numeric}
 }
+\value{
+A named list with `ok` (logical scalar), `err` (integer error
+  code) and `err_var` (integer variable index). When `ok` is `TRUE`,
+  the cell was accepted. Otherwise `err` describes the failure
+  (see [tauargus_error_string()]) and `err_var` identifies the
+  associated input variable when applicable.
+}
 \description{
 Declare one table of tabular (table-input) data
 }

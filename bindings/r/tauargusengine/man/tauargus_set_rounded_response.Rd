@@ -13,6 +13,10 @@ tauargus_set_rounded_response(self, file, tab)
 
 \item{tab}{Table index}
 }
+\value{
+A logical scalar indicating whether importing the rounded cell responses
+  succeeded (`TRUE`) or failed (`FALSE`).
+}
 \description{
 Load a rounded response file back into the engine
 }

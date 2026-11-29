@@ -17,6 +17,10 @@ tauargus_prepare_hitas(self, tab, param, files, tau_temp)
 
 \item{tau_temp}{Temp directory}
 }
+\value{
+A logical scalar indicating whether preparing the HiTaS input files
+  succeeded (`TRUE`) or failed (`FALSE`).
+}
 \description{
 Prepare HiTaS input for one table (OPT: optimal cell suppression)
 }

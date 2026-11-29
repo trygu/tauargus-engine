@@ -11,6 +11,10 @@ tauargus_undo_recode(self, var)
 
 \item{var}{Variable index}
 }
+\value{
+A logical scalar indicating whether undoing the variable recode
+  succeeded (`TRUE`) or failed (`FALSE`).
+}
 \description{
 Undo the recode of one variable
 }
