@@ -16,7 +16,8 @@ class PackageMetadataTests(unittest.TestCase):
             self.fixture(root)
             metadata.update(root, "0.8.5")
             authors = metadata.fields((root / "DESCRIPTION").read_text())["Authors@R"]
-            for name in ("Davis", "Amestoy", "Duff", "Reid", "Karypis",
+            for name in ("Huangfu", "Hall", "Schork", "Gottwald", "Galabova",
+                         "Davis", "Amestoy", "Duff", "Reid", "Karypis",
                          "George", "Liu", "Burkardt", "Peters", "David",
                          "Feldmeier", "Schreiner", "Nash", "Chemeris", "Schmidt",
                          "University of Minnesota", "University of Cincinnati",

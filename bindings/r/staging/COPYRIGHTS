@@ -25,6 +25,12 @@ CRP library
 
 HiGHS 1.15.1
   Copyright (c) 2026 HiGHS. MIT license.
+  Principal solver and interface authors named by the bundled version's
+  README: Qi Huangfu, Julian Hall, Lukas Schork, Michael Feldmeier,
+  Leona Gottwald and Ivet Galabova. Julian Hall and Ivet Galabova are
+  also the software authors in its CITATION.cff.
+  The bundled IPX and BasicLU sources also carry copyright notices
+  for ERGO-Code. Their original notices are retained in the sources.
   See LICENSES/HiGHS/LICENSE.txt and its THIRD_PARTY_NOTICES.md for the
   copyrights and licenses of bundled third-party code. The staging
   process preserves component license, copying, copyright and notice files.
