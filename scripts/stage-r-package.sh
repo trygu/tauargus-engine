@@ -194,7 +194,10 @@ if [[ -n "$MERGE_INTO" ]]; then
     # own name and version.
     awk -v highs="$HIGHS_VERSION" -v engsha="$ENGINE_SHA" '
         /^[[:space:]]*tauargusengine[[:space:]]*\(/ { next }
-        /^License:/ {
+        # Idempotent: an already-staged checkout carries the block; keep
+        # it and do not insert a second copy before the rewritten License.
+        /^SystemRequirements: CMake >= 3\.16 and a C\+\+ compiler/ { staged = 1 }
+        /^License:/ && !staged {
             print "SystemRequirements: CMake >= 3.16 and a C++ compiler; the"
             print "    package builds the bundled tauargus-engine native sources"
             print "    and HiGHS (" highs ") from its own sources at install time."
@@ -252,10 +255,12 @@ chmod +x "$PKG_DIR/configure"
 cp "$ENGINE_DIR/engine/CMakeLists.txt" "$ENGINE_DIR/engine/HiGHS-VERSION" \
    "$ENGINE_DIR/engine/ENGINE-VERSION" "$PKG_DIR/tools/engine/"
 # CMake package config template (the superbuild's configure_file reads it).
+rm -rf "$PKG_DIR/tools/engine/cmake"
 cp -R "$ENGINE_DIR/engine/cmake" "$PKG_DIR/tools/engine/cmake"
 for m in core csp hitas crp rounder ghm; do
     mkdir -p "$PKG_DIR/tools/engine/native/$m"
     cp "$ENGINE_DIR/engine/native/$m/CMakeLists.txt" "$PKG_DIR/tools/engine/native/$m/"
+    rm -rf "$PKG_DIR/tools/engine/native/$m/src"
     cp -R "$ENGINE_DIR/engine/native/$m/src" "$PKG_DIR/tools/engine/native/$m/src"
     # Other build-input files at the module top level (e.g. hitas/ErrorStrings.txt)
     find "$ENGINE_DIR/engine/native/$m" -maxdepth 1 -type f \
@@ -271,6 +276,9 @@ for f in CMakeLists.txt Version.txt highs.pc.in LICENSE.txt AUTHORS \
          FEATURES.md THIRD_PARTY_NOTICES.md; do
     [[ -f "$HIGHS_SRC/$f" ]] && cp "$HIGHS_SRC/$f" "$PKG_DIR/tools/highs/" || true
 done
+rm -rf "$PKG_DIR/tools/highs/cmake" "$PKG_DIR/tools/highs/highs" \
+       "$PKG_DIR/tools/highs/extern" "$PKG_DIR/tools/highs/app" \
+       "$PKG_DIR/tools/highs/examples"
 cp -R "$HIGHS_SRC/cmake" "$HIGHS_SRC/highs" "$HIGHS_SRC/extern" \
    "$HIGHS_SRC/app" "$HIGHS_SRC/examples" "$PKG_DIR/tools/highs/"
 
