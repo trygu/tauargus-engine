@@ -21,6 +21,8 @@ tauargus_version <- function(self) .Call(rta_tau_version, self)
 #' Human-readable text for a native error code
 #' @param self TauArgus object
 #' @param code Error code (numeric)
+#' @return The error string registered in the engine's error table for
+#'   the code, or an empty string if the code is unknown.
 #' @export
 tauargus_error_string <- function(self, code)
   .Call(rta_tau_error_string, self, code)
