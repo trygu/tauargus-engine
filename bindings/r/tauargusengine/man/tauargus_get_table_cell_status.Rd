@@ -13,6 +13,9 @@ tauargus_get_table_cell_status(self, tab, cell)
 
 \item{cell}{Cell index}
 }
+\value{
+List: ok (logical), status
+}
 \description{
 Status of one cell of a computed table
 }

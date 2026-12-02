@@ -32,6 +32,9 @@ tauargus_write_jj_format(
 
 \item{for_rounding}{logical}
 }
+\value{
+TRUE on success, FALSE on failure.
+}
 \description{
 Write a table in JJ format (preparation for HiTaS / rounding)
 }

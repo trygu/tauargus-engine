@@ -13,7 +13,7 @@ rounder_error_string(self, code)
 }
 \value{
 A character string; unknown codes give
-\code{"UnKnown Error (N)"}.
+  \code{"UnKnown Error (N)"}.
 }
 \description{
 Translate a native rounding error code to its message

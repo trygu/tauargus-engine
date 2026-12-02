@@ -9,6 +9,9 @@ tauargus_clean_all(self)
 \arguments{
 \item{self}{TauArgus object}
 }
+\value{
+Invisibly NULL; the engine state is reset.
+}
 \description{
 Reset the engine to a clean state
 }

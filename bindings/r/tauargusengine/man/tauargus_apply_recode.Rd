@@ -9,6 +9,9 @@ tauargus_apply_recode(self)
 \arguments{
 \item{self}{TauArgus object}
 }
+\value{
+Invisibly NULL.
+}
 \description{
 Apply all prepared recodes
 }

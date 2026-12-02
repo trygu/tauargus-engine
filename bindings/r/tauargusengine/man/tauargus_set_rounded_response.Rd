@@ -13,6 +13,9 @@ tauargus_set_rounded_response(self, file, tab)
 
 \item{tab}{Table index}
 }
+\value{
+TRUE on success, FALSE on failure.
+}
 \description{
 Load a rounded response file back into the engine
 }

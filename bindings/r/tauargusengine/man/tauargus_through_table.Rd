@@ -9,6 +9,9 @@ tauargus_through_table(self)
 \arguments{
 \item{self}{TauArgus object}
 }
+\value{
+Invisibly NULL.
+}
 \description{
 End the declaration phase for table input (tabular data flow)
 }

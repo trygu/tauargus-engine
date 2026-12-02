@@ -77,6 +77,9 @@ tauargus_set_table_safety(
 
 \item{freq_perc}{Numeric vector}
 }
+\value{
+TRUE on success, FALSE on failure.
+}
 \description{
 Declare the safety parameters of one table
 }

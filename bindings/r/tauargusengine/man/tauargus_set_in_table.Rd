@@ -44,6 +44,9 @@ tauargus_set_in_table(
 
 \item{upl}{Numeric}
 }
+\value{
+List: ok (logical), err, err_var
+}
 \description{
 Declare one table of tabular (table-input) data
 }

@@ -11,6 +11,9 @@ tauargus_do_active_recode(self, var)
 
 \item{var}{Variable index}
 }
+\value{
+TRUE on success, FALSE on failure.
+}
 \description{
 Apply the active/inactive selection of one variable
 }
