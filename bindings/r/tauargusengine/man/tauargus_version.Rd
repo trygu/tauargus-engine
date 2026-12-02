@@ -9,6 +9,9 @@ tauargus_version(self)
 \arguments{
 \item{self}{TauArgus object (see [new_tauargus()])}
 }
+\value{
+The engine version string.
+}
 \description{
 Engine version string
 }

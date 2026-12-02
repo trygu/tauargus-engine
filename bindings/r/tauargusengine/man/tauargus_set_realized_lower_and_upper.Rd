@@ -17,6 +17,9 @@ tauargus_set_realized_lower_and_upper(self, tab, cell, up, lo)
 
 \item{lo}{Lower bound}
 }
+\value{
+TRUE on success, FALSE on failure.
+}
 \description{
 Set realized lower and upper bounds on a suppressed cell
 }

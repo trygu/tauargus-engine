@@ -11,6 +11,10 @@ hitas_error_string(self, code)
 
 \item{code}{Error code}
 }
+\value{
+The error string registered in the engine's error table for
+  the code, or an empty string if the code is unknown.
+}
 \description{
 Human-readable text for a HiTaS error code
 }

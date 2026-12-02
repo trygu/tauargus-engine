@@ -11,6 +11,9 @@ tauargus_set_number_tab(self, n)
 
 \item{n}{Number of tables}
 }
+\value{
+TRUE on success, FALSE on failure.
+}
 \description{
 Declare the number of output tables
 }

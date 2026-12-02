@@ -66,8 +66,8 @@ tauargus_set_table_safety_info(
 \item{ns_range}{Numeric}
 }
 \value{
-logical \code{TRUE} on success (failures can be translated with
-  \code{tauargus_error_string}).
+List: ok (logical), errc. When ok is FALSE, errc is a core
+  error code (translate with \code{tauargus_error_string}).
 }
 \description{
 Declare table-level safety info for a table-input (tabular data) table

@@ -15,6 +15,9 @@ tauargus_set_var_code_active(self, var, code, active)
 
 \item{active}{logical}
 }
+\value{
+TRUE on success, FALSE on failure.
+}
 \description{
 Activate / deactivate one code of a variable (recode preparation)
 }

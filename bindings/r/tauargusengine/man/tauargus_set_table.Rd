@@ -51,6 +51,9 @@ otherwise a numeric variable, typically the response variable)}
 
 \item{missing_as_safe}{logical}
 }
+\value{
+TRUE on success, FALSE on failure.
+}
 \description{
 Declare one output table
 }

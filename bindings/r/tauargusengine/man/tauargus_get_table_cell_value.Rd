@@ -13,6 +13,9 @@ tauargus_get_table_cell_value(self, tab, cell)
 
 \item{cell}{Cell index}
 }
+\value{
+List: ok (logical), value
+}
 \description{
 Value of one cell of a computed table
 }

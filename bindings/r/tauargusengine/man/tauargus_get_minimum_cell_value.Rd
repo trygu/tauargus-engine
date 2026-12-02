@@ -12,7 +12,7 @@ tauargus_get_minimum_cell_value(self, tab)
 \item{tab}{Table index}
 }
 \value{
-Numeric(2): min, max
+List: ok (logical), min, max
 }
 \description{
 Minimum and maximum cell value of a table

@@ -17,6 +17,9 @@ tauargus_prepare_hitas(self, tab, param, files, tau_temp)
 
 \item{tau_temp}{Temp directory}
 }
+\value{
+TRUE on success, FALSE on failure.
+}
 \description{
 Prepare HiTaS input for one table (OPT: optimal cell suppression)
 }
