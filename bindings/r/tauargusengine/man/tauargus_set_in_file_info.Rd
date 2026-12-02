@@ -13,6 +13,9 @@ tauargus_set_in_file_info(self, is_fixed_format, sep)
 
 \item{sep}{Field separator ("" when fixed format)}
 }
+\value{
+Invisibly NULL.
+}
 \description{
 Describe the microdata input file format
 }

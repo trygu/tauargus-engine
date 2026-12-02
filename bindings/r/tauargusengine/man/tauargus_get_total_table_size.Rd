@@ -12,7 +12,7 @@ tauargus_get_total_table_size(self, tab)
 \item{tab}{Table index}
 }
 \value{
-Numeric(2): number of cells, table size
+List: ok (logical), n_cells, size_data_cell
 }
 \description{
 Total size of a computed table

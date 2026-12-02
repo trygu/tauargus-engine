@@ -13,6 +13,9 @@ rounder_set_double_constant(self, variable, value)
 
 \item{value}{Value}
 }
+\value{
+Invisibly NULL.
+}
 \description{
 Set a double constant for the rounding problem
 }

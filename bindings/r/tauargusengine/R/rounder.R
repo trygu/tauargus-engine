@@ -10,6 +10,7 @@ new_rounder <- function() .Call(rta_rounder_new)
 #' @param self RounderCtrl object (see [new_rounder()])
 #' @param variable Constant index
 #' @param value Value
+#' @return Invisibly NULL.
 #' @export
 rounder_set_double_constant <- function(self, variable, value)
   .Call(rta_rounder_set_double_constant, self, variable, value)

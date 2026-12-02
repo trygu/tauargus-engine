@@ -30,7 +30,9 @@ hitas_full_jj(
 \item{solver}{Solver name ("SCIP", "HiGHS")}
 }
 \value{
-Numeric status code (0 = success).
+Numeric status code: 0 (optimal) or 1 (sub-optimal) on
+  success; a code above 1 signals an R error (translate with
+  [hitas_error_string()]).
 }
 \description{
 Optimal cell suppression (FullJJ)

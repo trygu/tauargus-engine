@@ -11,6 +11,9 @@ tauargus_undo_recode(self, var)
 
 \item{var}{Variable index}
 }
+\value{
+TRUE on success, FALSE on failure.
+}
 \description{
 Undo the recode of one variable
 }

@@ -12,7 +12,7 @@ tauargus_get_var_number_of_codes(self, var)
 \item{var}{Variable index}
 }
 \value{
-Integer(2): n_codes, n_na
+List: ok (logical), n_codes, n_active
 }
 \description{
 Number of codes (and NA codes) of a variable

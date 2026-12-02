@@ -15,6 +15,7 @@ new_tauargus <- function() .Call(rta_tauargus_new)
 
 #' Engine version string
 #' @param self TauArgus object (see [new_tauargus()])
+#' @return The engine version string.
 #' @export
 tauargus_version <- function(self) .Call(rta_tau_version, self)
 
@@ -29,6 +30,7 @@ tauargus_error_string <- function(self, code)
 
 #' Reset the engine to a clean state
 #' @param self TauArgus object
+#' @return Invisibly NULL; the engine state is reset.
 #' @export
 tauargus_clean_all <- function(self) .Call(rta_tau_clean_all, self)
 
@@ -36,6 +38,7 @@ tauargus_clean_all <- function(self) .Call(rta_tau_clean_all, self)
 #' @param self TauArgus object
 #' @param is_fixed_format logical; fixed-width layout
 #' @param sep Field separator ("" when fixed format)
+#' @return Invisibly NULL.
 #' @export
 tauargus_set_in_file_info <- function(self, is_fixed_format, sep)
   .Call(rta_tau_set_in_file_info, self, is_fixed_format, sep)
@@ -43,6 +46,7 @@ tauargus_set_in_file_info <- function(self, is_fixed_format, sep)
 #' Declare the number of input variables
 #' @param self TauArgus object
 #' @param n Number of variables
+#' @return TRUE on success, FALSE on failure.
 #' @export
 tauargus_set_number_var <- function(self, n)
   .Call(rta_tau_set_number_var, self, n)
@@ -50,6 +54,7 @@ tauargus_set_number_var <- function(self, n)
 #' Declare the number of output tables
 #' @param self TauArgus object
 #' @param n Number of tables
+#' @return TRUE on success, FALSE on failure.
 #' @export
 tauargus_set_number_tab <- function(self, n)
   .Call(rta_tau_set_number_tab, self, n)
@@ -73,6 +78,7 @@ tauargus_set_number_tab <- function(self, n)
 #' @param is_hierarchical logical
 #' @param is_holding logical
 #' @param is_record_key logical
+#' @return TRUE on success, FALSE on failure.
 #' @export
 tauargus_set_variable <- function(self, idx, b_pos, n_pos, n_dec, n_missing,
                                   missing_1, missing_2, total_code,
@@ -100,6 +106,7 @@ tauargus_set_hierarchical_codelist <- function(self, var, file, lead)
 #' @param self TauArgus object
 #' @param var Variable index
 #' @param digits Numeric vector of digits per level
+#' @return TRUE on success, FALSE on failure.
 #' @export
 tauargus_set_hierarchical_digits <- function(self, var, digits)
   .Call(rta_tau_set_hierarchical_digits, self, var, digits)
@@ -128,6 +135,7 @@ tauargus_explore_file <- function(self, file)
 #' @param max_scaled_cost Max scaled cost
 #' @param peep_var Peeper variable index (-1 = none)
 #' @param missing_as_safe logical
+#' @return TRUE on success, FALSE on failure.
 #' @export
 tauargus_set_table <- function(self, index, explanatory, is_freq, resp,
                                shadow, cost = -1, cellkey = -1, ckm_type = "",
@@ -162,6 +170,7 @@ tauargus_set_table <- function(self, index, explanatory, is_freq, resp,
 #' @param zero_range Numeric
 #' @param manual_perc Numeric
 #' @param freq_perc Numeric vector
+#' @return TRUE on success, FALSE on failure.
 #' @export
 tauargus_set_table_safety <- function(self, index, dom, dom_n, dom_k, pq,
                                       pq_p, pq_q, pq_n, min_freq, peep_perc,
@@ -215,6 +224,7 @@ tauargus_set_table_safety_info <- function(self, index, has_maxscore, dom,
 
 #' End the declaration phase for table input (tabular data flow)
 #' @param self TauArgus object
+#' @return Invisibly NULL.
 #' @export
 tauargus_through_table <- function(self)
   .Call(rta_tau_through_table, self)
@@ -366,6 +376,7 @@ tauargus_get_var_code_properties <- function(self, var, code)
 #' @param var Variable index
 #' @param code Code index
 #' @param active logical
+#' @return TRUE on success, FALSE on failure.
 #' @export
 tauargus_set_var_code_active <- function(self, var, code, active)
   .Call(rta_tau_set_var_code_active, self, var, code, active)
@@ -373,12 +384,14 @@ tauargus_set_var_code_active <- function(self, var, code, active)
 #' Apply the active/inactive selection of one variable
 #' @param self TauArgus object
 #' @param var Variable index
+#' @return TRUE on success, FALSE on failure.
 #' @export
 tauargus_do_active_recode <- function(self, var)
   .Call(rta_tau_do_active_recode, self, var)
 
 #' Apply all prepared recodes
 #' @param self TauArgus object
+#' @return Invisibly NULL.
 #' @export
 tauargus_apply_recode <- function(self)
   .Call(rta_tau_apply_recode, self)
@@ -386,6 +399,7 @@ tauargus_apply_recode <- function(self)
 #' Undo the recode of one variable
 #' @param self TauArgus object
 #' @param var Variable index
+#' @return TRUE on success, FALSE on failure.
 #' @export
 tauargus_undo_recode <- function(self, var)
   .Call(rta_tau_undo_recode, self, var)
@@ -410,6 +424,7 @@ tauargus_do_recode <- function(self, var, data, n_missing, m1, m2)
 #' @param dim_seq Numeric vector of dimensions to include (empty = identity 0..9)
 #' @param resp_type Value type: 0 = raw, 1 = rounded/suppressed, 2 = CTA,
 #'   3 = CKM
+#' @return TRUE on success, FALSE on failure.
 #' @export
 tauargus_write_csv <- function(self, tab, file, embed_quotes = FALSE,
                                dim_seq = numeric(0), resp_type = 0) {
@@ -429,6 +444,7 @@ tauargus_write_csv <- function(self, tab, file, embed_quotes = FALSE,
 #' @param embed_quotes logical
 #' @param resp_type Value type: 0 = raw, 1 = rounded/suppressed, 2 = CTA,
 #'   3 = CKM
+#' @return TRUE on success, FALSE on failure.
 #' @export
 tauargus_write_cell_records <- function(self, tab, file, sbs = 1,
                                         sbs_level = FALSE,
@@ -450,6 +466,7 @@ tauargus_write_cell_records <- function(self, tab, file, sbs = 1,
 #' @param with_bogus logical
 #' @param as_perc logical
 #' @param for_rounding logical
+#' @return TRUE on success, FALSE on failure.
 #' @export
 tauargus_write_jj_format <- function(self, tab, file, lo = 0, hi = 1000,
                                      with_bogus = FALSE, as_perc = FALSE,
@@ -464,6 +481,7 @@ tauargus_write_jj_format <- function(self, tab, file, lo = 0, hi = 1000,
 #' @param param Parameters file
 #' @param files Files file
 #' @param tau_temp Temp directory
+#' @return TRUE on success, FALSE on failure.
 #' @export
 tauargus_prepare_hitas <- function(self, tab, param, files, tau_temp)
   .Call(rta_tau_prepare_hitas, self, tab, param, files, tau_temp)
@@ -493,6 +511,7 @@ tauargus_set_secondary_jjformat <- function(self, tab, file,
 #' @param cell Cell index
 #' @param up Upper bound
 #' @param lo Lower bound
+#' @return TRUE on success, FALSE on failure.
 #' @export
 tauargus_set_realized_lower_and_upper <- function(self, tab, cell, up, lo)
   .Call(rta_tau_set_realized_lower_and_upper, self, tab, cell, up, lo)
@@ -501,6 +520,7 @@ tauargus_set_realized_lower_and_upper <- function(self, tab, cell, up, lo)
 #' @param self TauArgus object
 #' @param file Rounded response file
 #' @param tab Table index
+#' @return TRUE on success, FALSE on failure.
 #' @export
 tauargus_set_rounded_response <- function(self, file, tab)
   .Call(rta_tau_set_rounded_response, self, file, tab)
