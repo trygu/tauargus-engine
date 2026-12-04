@@ -25,6 +25,10 @@ void init_hitas(py::module_ &m) {
         .def("set_debug_mode", &HiTaSCtrl::SetDebugMode, py::arg("debug"))
         .def("version", &HiTaSCtrl::GetVersion)
         .def("error_string", &HiTaSCtrl::GetErrorString, py::arg("code"))
+        .def("time_limited_solves", &HiTaSCtrl::GetTimeLimitedSolves,
+             "Count of subtable solves that ended on the max-time limit in "
+             "the last full_jj/a_hitas run; 0 means every solve completed "
+             "and the returned suppression pattern is not truncated.")
         .def("full_jj", [](HiTaSCtrl &h, const std::string &in, const std::string &out,
                             long max_time, const std::string &ilm,
                             const std::string &out_dir, const std::string &solver) {

@@ -61,6 +61,7 @@ export(tauargus_completed_table)
 export(hitas_full_jj)
 export(hitas_a_hitas)
 export(hitas_error_string)
+export(hitas_time_limited_solves)
 
 # RounderCtrl
 export(rounder_set_double_constant)

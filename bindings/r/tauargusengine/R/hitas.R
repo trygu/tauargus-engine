@@ -55,3 +55,19 @@ hitas_a_hitas <- function(self, pars_file, files_file, max_time = 0,
 #' @export
 hitas_error_string <- function(self, code)
   .Call(rta_hitas_error_string, self, code)
+
+#' Number of time-limited subtable solves in the last HiTaS run
+#'
+#' The modular (AHiTaS) and optimal (FullJJ) solvers enforce their
+#' `max_time` budget per subtable solve. When a solve hits the budget,
+#' the branch-and-cut search stops and returns the best incumbent
+#' found so far; the suppression pattern is then truncated, not
+#' optimal.
+#' @param self HiTaSCtrl object
+#' @return Integer count of subtable solves that ended on the
+#'   max-time limit in the last [hitas_a_hitas()] or
+#'   [hitas_full_jj()] run on this object; 0 when every solve
+#'   completed within its budget. Reset at the start of each run.
+#' @export
+hitas_time_limited_solves <- function(self)
+  .Call(rta_hitas_time_limited, self)

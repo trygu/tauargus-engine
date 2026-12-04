@@ -72,3 +72,10 @@ extern "C" SEXP rta_hitas_error_string(SEXP self, SEXP code) {
     return rta_str_sexp(h.GetErrorString((int) rta_long(code)));
     });
 }
+
+extern "C" SEXP rta_hitas_time_limited(SEXP self) {
+    return rta_call([&]() -> SEXP {
+    HiTaSCtrl &h = rta_object<HiTaSCtrl>(self, "tauargusengine::HiTaSCtrl");
+    return rta_long_sexp(h.GetTimeLimitedSolves());
+    });
+}
