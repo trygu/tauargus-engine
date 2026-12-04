@@ -133,6 +133,7 @@ SEXP rta_hitas_a_hitas(SEXP self, SEXP pars, SEXP files, SEXP max_time,
                        SEXP ilm, SEXP tau_out, SEXP solver, SEXP sws,
                        SEXP swm, SEXP cdb);
 SEXP rta_hitas_error_string(SEXP self, SEXP code);
+SEXP rta_hitas_time_limited(SEXP self);
 
 /* -- RounderCtrl -------------------------------------------------------- */
 SEXP rta_rounder_set_double_constant(SEXP self, SEXP variable, SEXP value);
