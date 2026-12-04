@@ -93,6 +93,7 @@ static const R_CallMethodDef CallEntries[] = {
     {"rta_hitas_full_jj",      (DL_FUNC) &rta_hitas_full_jj,      7},
     {"rta_hitas_a_hitas",      (DL_FUNC) &rta_hitas_a_hitas,      10},
     {"rta_hitas_error_string", (DL_FUNC) &rta_hitas_error_string, 2},
+    {"rta_hitas_time_limited", (DL_FUNC) &rta_hitas_time_limited, 1},
 
     /* RounderCtrl */
     {"rta_rounder_set_double_constant", (DL_FUNC) &rta_rounder_set_double_constant, 3},
