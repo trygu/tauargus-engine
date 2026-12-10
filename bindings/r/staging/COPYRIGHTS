@@ -23,7 +23,7 @@ CRP library
   Copyright J.J. Salazar (jjsalaza@ull.es).
   EUPL v1.1 / EUPL-1.2. See LICENSES/native/crp/README.md.
 
-HiGHS 1.15.1
+HiGHS 1.16.1
   Copyright (c) 2026 HiGHS. MIT license.
   Principal solver and interface authors named by the bundled version's
   README: Qi Huangfu, Julian Hall, Lukas Schork, Michael Feldmeier,
@@ -43,24 +43,27 @@ Third-party source bundled with HiGHS
   K. Reid. BSD-3-Clause. See LICENSES/HiGHS/extern/amd/License.txt
   and tools/highs/extern/amd/amd_2.c in the source distribution.
   METIS/GKlib: George Karypis; copyright Regents of the University of
-  Minnesota. Apache-2.0. See LICENSES/HiGHS/extern/metis/LICENSE.txt.
+  Minnesota. Apache-2.0; the license text is reproduced in
+  LICENSES/HiGHS/THIRD_PARTY_NOTICES.md.
   GKlib integer-type headers: Alexander Chemeris. BSD-3-Clause;
   see tools/highs/extern/metis/GKlib/gk_ms_inttypes.h and gk_ms_stdint.h.
-  GKlib sorting code adapted from the GNU C Library: Douglas C.
-  Schmidt; copyright Free Software Foundation, Inc. LGPL-2.1-or-later;
-  see tools/highs/extern/metis/GKlib/gk_mksort.h.
   RCM: Alan George, Joseph Liu and John Burkardt. MIT;
   see LICENSES/HiGHS/extern/rcm/LICENSE.
   pdqsort: Orson Peters. zlib; see LICENSES/HiGHS/extern/pdqsort/license.txt.
   zstr: Matei David and Ontario Institute for Cancer Research. MIT;
   see LICENSES/HiGHS/extern/zstr/LICENSE.
-  LP-file reader: Michael Feldmeier. MIT;
-  see LICENSES/HiGHS/highs/io/filereaderlp/LICENSE.
   CLI11: Henry Schreiner; copyright University of Cincinnati.
   BSD-3-Clause; see tools/highs/extern/cli11/CLI11.hpp.
   Catch2 and text formatting: Phil Nash, Two Blue Cubes Ltd. and
   Catch2 Authors. Boost Software License 1.0;
   see LICENSES/HiGHS/extern/catch/LICENCE_1_0.txt and the original headers.
+  cuPDLP-C: Copyright (c) 2023 COPT-Public. MIT; see
+  LICENSES/HiGHS/highs/pdlp/cupdlp/LICENSE and the adapted sources in
+  tools/highs/highs/pdlp/cupdlp/.
+  QDLDL: Paul Goulart, Bartolomeo Stellato, Goran Banjac and the OSQP
+  developers. Apache-2.0; adapted, with the changes noted in
+  tools/highs/extern/qdldl/qdldl.h and the license text reproduced in
+  LICENSES/HiGHS/THIRD_PARTY_NOTICES.md.
 
 Changes for native R integration, 2026-11-04
   Trygve Tatsuya Falch's native fork uses HiGHS and supports static linking.
